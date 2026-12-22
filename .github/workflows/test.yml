@@ -1,0 +1,28 @@
+name: Test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions: { contents: read }
+jobs:
+  formula:
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-latest, ubuntu-latest] }
+    runs-on: ${{ matrix.os }}
+    env: { HOMEBREW_NO_ANALYTICS: 1, HOMEBREW_NO_AUTO_UPDATE: 1 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Install and test the formula as a tap
+        run: |
+          # On Linux runners Homebrew is there, but not in the PATH.
+          export PATH="$PATH:/home/linuxbrew/.linuxbrew/bin"
+          tap="$(brew --repository)/Library/Taps/spicy-walrus/homebrew-tap"
+          mkdir -p "$(dirname "$tap")"
+          cp -R "$GITHUB_WORKSPACE" "$tap"
+          brew trust --formula spicy-walrus/tap/fault-proxy
+          brew style spicy-walrus/tap/fault-proxy
+          brew audit --strict --online spicy-walrus/tap/fault-proxy
+          brew install spicy-walrus/tap/fault-proxy
+          brew test spicy-walrus/tap/fault-proxy
