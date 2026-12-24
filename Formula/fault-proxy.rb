@@ -20,6 +20,8 @@ class FaultProxy < Formula
     end
   end
 
+  conflicts_with "spicy-walrus/tap/zesty-fault-proxy", because: "both install the same two commands"
+
   def install
     bin.install "zesty-fault-proxy"
     bin.install_symlink "zesty-fault-proxy" => "fault-proxy" # the old name, until 0.8

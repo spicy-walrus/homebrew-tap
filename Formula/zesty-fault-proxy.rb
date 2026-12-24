@@ -17,6 +17,8 @@ class ZestyFaultProxy < Formula
     end
   end
 
+  conflicts_with "spicy-walrus/tap/fault-proxy", because: "it is this program's old name: brew uninstall fault-proxy"
+
   def install
     bin.install "zesty-fault-proxy"
     bin.install_symlink "zesty-fault-proxy" => "fault-proxy" # the old name, until 0.8
