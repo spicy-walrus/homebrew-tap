@@ -21,8 +21,8 @@ jobs:
           tap="$(brew --repository)/Library/Taps/spicy-walrus/homebrew-tap"
           mkdir -p "$(dirname "$tap")"
           cp -R "$GITHUB_WORKSPACE" "$tap"
-          brew trust --formula spicy-walrus/tap/fault-proxy
-          brew style spicy-walrus/tap/fault-proxy
-          brew audit --strict --online spicy-walrus/tap/fault-proxy
-          brew install spicy-walrus/tap/fault-proxy
-          brew test spicy-walrus/tap/fault-proxy
+          brew trust --formula spicy-walrus/tap/zesty-fault-proxy
+          brew style spicy-walrus/tap/zesty-fault-proxy
+          brew audit --strict --online spicy-walrus/tap/zesty-fault-proxy
+          brew install spicy-walrus/tap/zesty-fault-proxy
+          brew test spicy-walrus/tap/zesty-fault-proxy
