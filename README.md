@@ -9,14 +9,12 @@ brew install spicy-walrus/tap/zesty-fault-proxy
 zesty-fault-proxy --version
 ```
 
-**It was called `fault-proxy` before 0.6, and `brew upgrade` alone stays at the old version, without a word:** Homebrew trusts a formula by its name, and the new name is
-new to it. Once, type:
+**It was called `fault-proxy` before 0.6.** If you installed it by that name, `brew upgrade` goes on working until 0.8, and so does the old command, which says the
+new name in one line on stderr. To change to the new name, which keeps your settings:
 
 ```sh
-brew update && brew trust --formula spicy-walrus/tap/zesty-fault-proxy && brew upgrade zesty-fault-proxy
+brew uninstall fault-proxy && brew install spicy-walrus/tap/zesty-fault-proxy
 ```
-
-The old command goes on working until 0.8, and says the new name in one line on stderr.
 
 To upgrade: `brew update && brew upgrade zesty-fault-proxy`, then stop `zesty-fault-proxy serve` and start it again. A running one stays the old version.
 
@@ -34,5 +32,5 @@ compiled on your machine. The program is under MIT or Apache-2.0, at your option
 
 ## A new version
 
-After the release, `./update.sh 0.6.0` puts the version and both sums into the formula and checks it with `brew style` and `brew audit`, in a
+After the release, `./update.sh 0.6.0` puts the version and the sums into both formulae and checks them with `brew style` and `brew audit`, in a
 Homebrew of its own that it deletes again. It commits nothing.

@@ -21,8 +21,11 @@ jobs:
           tap="$(brew --repository)/Library/Taps/spicy-walrus/homebrew-tap"
           mkdir -p "$(dirname "$tap")"
           cp -R "$GITHUB_WORKSPACE" "$tap"
-          brew trust --formula spicy-walrus/tap/zesty-fault-proxy
-          brew style spicy-walrus/tap/zesty-fault-proxy
-          brew audit --strict --online spicy-walrus/tap/zesty-fault-proxy
-          brew install spicy-walrus/tap/zesty-fault-proxy
-          brew test spicy-walrus/tap/zesty-fault-proxy
+          for name in zesty-fault-proxy fault-proxy; do # the old name is a formula of its own until 0.8
+            brew trust --formula "spicy-walrus/tap/$name"
+            brew style "spicy-walrus/tap/$name"
+            brew audit --strict --online "spicy-walrus/tap/$name"
+            brew install "spicy-walrus/tap/$name"
+            brew test "spicy-walrus/tap/$name"
+            brew uninstall "$name" # both have the same two commands
+          done
