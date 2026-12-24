@@ -22,7 +22,8 @@ jobs:
           mkdir -p "$(dirname "$tap")"
           cp -R "$GITHUB_WORKSPACE" "$tap"
           for name in zesty-fault-proxy fault-proxy; do # the old name is a formula of its own until 0.8
-            brew trust --formula "spicy-walrus/tap/$name"
+            # Both: audit loads the other one too, as they exclude each other. Each time: uninstall takes the trust away.
+            brew trust --formula spicy-walrus/tap/zesty-fault-proxy spicy-walrus/tap/fault-proxy
             brew style "spicy-walrus/tap/$name"
             brew audit --strict --online "spicy-walrus/tap/$name"
             brew install "spicy-walrus/tap/$name"
