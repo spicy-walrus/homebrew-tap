@@ -8,15 +8,15 @@ class FaultProxy < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/spicy-walrus/zesty-fault-proxy/releases/download/v0.6.0/zesty-fault-proxy-v0.6.0-aarch64-apple-darwin.tar.gz"
-      sha256 "17c11222aa69a326b10ef6a6407389bfa067b93715836705188c2dadb74ae218"
+      url "https://github.com/spicy-walrus/zesty-fault-proxy/releases/download/v0.7.0/zesty-fault-proxy-v0.7.0-aarch64-apple-darwin.tar.gz"
+      sha256 "c8ec1d56a597a5789ecdde6da87617eac9fb003bc57186cd5cf2d217bc2ce0b2"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/spicy-walrus/zesty-fault-proxy/releases/download/v0.6.0/zesty-fault-proxy-v0.6.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "99845f63df1f7f23d39b718ad08585e6454f89531f08202d1e37655838b6be9f"
+      url "https://github.com/spicy-walrus/zesty-fault-proxy/releases/download/v0.7.0/zesty-fault-proxy-v0.7.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "ae194c6e005f5047cb30db17d58b998ffccc1d2621de2312506cf6f5c9c50775"
     end
   end
 
